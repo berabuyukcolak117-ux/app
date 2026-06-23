@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexFit AI - Türkiye'nin En Gelişmiş Fitness Ekosistemi</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts Outfit & Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #C8FF2E;
+      --bg-dark: #050505;
+      --card-bg: #111111;
+      --card-hover: #181818;
+      --text-white: #FFFFFF;
+      --text-muted: #B8B8B8;
+      --success: #00FF95;
+      --font-family: 'Outfit', sans-serif;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: var(--font-family);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Container alignment */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: rgba(5, 5, 5, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 0;
+    }
+
+    header .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -1px;
+      text-shadow: 0 0 12px rgba(200, 255, 46, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Glowing action button */
+    .glow-btn {
+      background-color: var(--primary);
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 13px;
+      transition: var(--transition);
+      box-shadow: 0px 4px 15px rgba(200, 255, 46, 0.25);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glow-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0px 6px 22px rgba(200, 255, 46, 0.45);
+    }
+
+    .glow-btn.secondary {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--text-white);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glow-btn.secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 180px 0 100px 0;
+      background: radial-gradient(circle at 80% 20%, rgba(200, 255, 46, 0.08) 0%, transparent 55%);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 56px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+      text-shadow: 0 0 15px rgba(200, 255, 46, 0.2);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* Animated Mobile UI preview */
+    .hero-preview {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .preview-phone-shadow {
+      width: 280px;
+      height: 560px;
+      background-color: var(--primary);
+      filter: blur(80px);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.15;
+      border-radius: 40px;
+      z-index: 1;
+    }
+
+    .preview-phone {
+      width: 290px;
+      height: 580px;
+      border: 8px solid #222;
+      background-color: #000;
+      border-radius: 36px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 16px;
+    }
+
+    /* Features Grid */
+    .features {
+      padding: 100px 0;
+      background-color: #080808;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 50px;
+      letter-spacing: -1px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 20px;
+      padding: 32px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(200, 255, 46, 0.2);
+      background-color: var(--card-hover);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(200, 255, 46, 0.08);
+      color: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(200, 255, 46, 0.15);
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Installation Guide & Open Source Section */
+    .install {
+      padding: 100px 0;
+      background: radial-gradient(circle at 10% 80%, rgba(0, 255, 149, 0.04) 0%, transparent 60%);
+    }
+
+    .install-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background-color: rgba(200, 255, 46, 0.1);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #030303;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">APEXFIT AI</a>
+      <ul class="nav-links">
+        <li><a href="#ozellikler">Özellikler</a></li>
+        <li><a href="#kurulum">Nasıl Kurulur?</a></li>
+        <li><a href="simulator.html" style="color: var(--success); font-weight: bold;"><i class="fas fa-play-circle"></i> Canlı Simülatör</a></li>
+        <li>
+          <!-- MOCK APK DOWNLOAD LINK (Points to repository release files) -->
+          <a href="https://github.com/apexfit/apexfit_ai/releases/download/v1.0.0/apexfit_ai.apk" class="glow-btn" style="color: #000;"><i class="fas fa-download"></i> APK İndir</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="hero-title">Yapay Zeka Gücüyle Vücudunun <span>En İyi Versiyonunu</span> Yarat.</h1>
+        <p class="hero-subtitle">
+          Apple tasarım standartlarında, WHOOP hassasiyetinde toparlanma takibi, Google Gemini destekli yemek/kalori analiz kamerası ve seninle Türkçe konuşan yapay zeka koçu. Hepsi tek bir ekosistemde.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/apexfit/apexfit_ai/releases/download/v1.0.0/apexfit_ai.apk" class="glow-btn"><i class="fas fa-download"></i> Android APK İndir (.apk)</a>
+          <a href="simulator.html" class="glow-btn secondary"><i class="fas fa-eye"></i> Tarayıcıda Test Et (Canlı Demo)</a>
+        </div>
+      </div>
+      
+      <div class="hero-preview">
+        <div class="preview-phone-shadow"></div>
+        <div class="preview-phone">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 10px; font-weight: bold; color: var(--primary);">APEXFIT AI</span>
+            <span style="font-size: 8px; color: var(--text-muted);"><i class="fas fa-wifi"></i> 100%</span>
+          </div>
+          
+          <div style="text-align: center; margin: 40px 0;">
+            <div style="font-size: 38px; font-weight: 900; color: var(--primary); text-shadow: 0 0 10px var(--primary);">APEX</div>
+            <div style="font-size: 9px; letter-spacing: 2px; color: var(--text-muted); margin-top: 4px;">LIMITLERİ AŞIN</div>
+          </div>
+          
+          <div style="background-color: var(--card-bg); border-radius: 16px; padding: 12px; border: 1px solid rgba(255,255,255,0.05);">
+            <div style="font-size: 9px; color: var(--text-muted);">TOPARLANMA SKORU</div>
+            <div style="font-size: 24px; font-weight: bold; color: var(--success); margin: 4px 0;">%82</div>
+            <div style="width: 100%; height: 3px; background-color: rgba(255,255,255,0.05); border-radius: 2px;">
+              <div style="width: 82%; height: 100%; background-color: var(--success); border-radius: 2px;"></div>
+            </div>
+          </div>
+          
+          <a href="simulator.html" style="background-color: var(--primary); text-decoration: none; color: #000; text-align: center; font-weight: bold; font-size: 11px; padding: 8px; border-radius: 10px; display: block;">Simülatörü Başlat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features" id="ozellikler">
+    <div class="container">
+      <h2 class="section-title">Neden <span>ApexFit AI</span>?</h2>
+      
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-robot"></i></div>
+          <h3>Konuşan AI Koç</h3>
+          <p>Siz konuşun, o planlasın. Gemini API entegrasyonu sayesinde antrenman yorgunluğunuzu analiz eder, programınızı günceller ve sesli geri dönüşlerle sizi motive eder.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-camera"></i></div>
+          <h3>Yemek Tanıma Kamerası</h3>
+          <p>Yemeğin fotoğrafını çekin, yapay zeka porsiyonu, kaloriyi ve makro değerlerini (protein, karbonhidrat, yağ) anında hesaplayarak günlüğünüze eklesin.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Apple Health & Wearables</h3>
+          <p>Akıllı saatleriniz, Google Fit ve Samsung Health ile tam senkronizasyon. Nabız ve uyku puanlarınızı analiz edip günlük recovery (toparlanma) skorunuzu belirler.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Oyunlaştırılmış Ligler</h3>
+          <p>Haftalık lige katılın, antrenman yaptıkça XP kazanın ve Bronz Lig'den Apex Ligi'ne yükselerek rozetlerin kilidini açın.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALLATION & OPEN SOURCE GUIDE -->
+  <section class="install" id="kurulum">
+    <div class="container install-grid">
+      <div>
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 16px;">Android Cihazlara <span style="color: var(--primary);">Kurulum Kılavuzu</span></h2>
+        <p style="color: var(--text-muted); font-size: 14px;">ApexFit AI şu anda açık kaynaklı olarak geliştirilmektedir. Aşağıdaki adımları takip ederek APK dosyasını telefonunuza yükleyebilirsiniz:</p>
+        
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">APK Dosyasını İndirin</div>
+              <div class="step-desc">Yukarıdaki "APK İndir" butonuna tıklayarak kurulum dosyasını (.apk) Android telefonunuza indirin.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Bilinmeyen Kaynaklara İzin Verin</div>
+              <div class="step-desc">Cihazınızda Ayarlar > Güvenlik adımlarını takip edin ve "Bilinmeyen kaynaklardan uygulama yükle" seçeneğini aktif hale getirin.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Kurulumu Tamamlayın</div>
+              <div class="step-desc">İndirdiğiniz .apk dosyasına tıklayıp "Yükle" seçeneğini seçin. ApexFit AI hemen kurulacaktır.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open Source Download block -->
+      <div style="background-color: var(--card-bg); border-radius: 24px; padding: 40px; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+        <i class="fab fa-github" style="font-size: 48px; color: var(--primary); margin-bottom: 20px;"></i>
+        <h3 style="font-size: 22px; margin-bottom: 12px;">Tamamen Açık Kaynak</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 30px; line-height: 1.5;">
+          ApexFit AI, Flutter ve Firebase tabanlı temiz mimari (Clean Architecture) kod yapısına sahiptir. Kendi projenizi geliştirmek veya katkıda bulunmak için kaynak kodları hemen indirebilirsiniz.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="https://github.com/apexfit/apexfit_ai/archive/refs/heads/main.zip" class="glow-btn"><i class="fas fa-file-archive"></i> Kaynak Kodu İndir (.zip)</a>
+          <a href="https://github.com/apexfit/apexfit_ai" class="glow-btn secondary"><i class="fab fa-github"></i> GitHub Deposunu Görüntüle</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 ApexFit AI Ecosystem. Tüm Hakları Saklıdır.</p>
+      <p style="font-size: 11px; opacity: 0.6;">Bu proje açık kaynaklı bir girişimdir.</p>
+      <div class="footer-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#kurulum">Kurulum</a>
+        <a href="simulator.html">Web Simülatörü</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

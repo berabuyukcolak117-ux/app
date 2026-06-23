@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexFit AI - Canlı Web Simülatörü</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js for premium Apple-style charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="apex-app-wrapper">
+    
+    <!-- LEFT SIDE: MOBILE EMULATOR FRAME -->
+    <div class="simulator-container">
+      
+      <div class="android-device">
+        <!-- Punch hole camera -->
+        <div class="phone-camera">
+          <div class="camera-lens"></div>
+          <div style="color: #666; font-size: 8px; font-weight: bold;">APEXFIT AI</div>
+          <div style="width: 6px; height: 6px; background-color: var(--primary); border-radius: 50%;"></div>
+        </div>
+        
+        <!-- Status Bar -->
+        <div class="phone-status-bar">
+          <span id="phone-time">12:15</span>
+          <div class="status-bar-icons">
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-three-quarters"></i>
+          </div>
+        </div>
+        
+        <!-- Phone Screen -->
+        <div class="phone-screen">
+          <canvas id="confetti-canvas" style="position: absolute; top:0; left:0; pointer-events:none; z-index:9999;"></canvas>
+
+          <!-- 1. SPLASH SCREEN -->
+          <div id="screen-splash" class="app-screen-view screen-splash">
+            <div class="splash-logo-container">
+              <div class="splash-logo-glow"></div>
+              <div class="splash-logo">APEXFIT</div>
+            </div>
+            <div class="splash-tagline">Yapay Zeka Destekli Ekosistem</div>
+            <div style="margin-top: 60px; color: var(--primary);">
+              <i class="fas fa-circle-notch fa-spin fa-2x"></i>
+            </div>
+          </div>
+
+          <!-- 2. WELCOME / ONBOARDING CINEMATIC -->
+          <div id="screen-welcome" class="app-screen-view screen-onboarding hidden">
+            <div style="padding: 20px 0;">
+              <h2 style="font-size: 24px; color: var(--primary); font-weight: 800; letter-spacing: -1px; text-shadow: 0 0 10px rgba(200, 255, 46, 0.2);">APEXFIT AI</h2>
+            </div>
+            <div class="onboarding-content">
+              <h1 style="font-size: 28px; line-height: 1.2; margin-bottom: 24px;">Vücudunun en iyi versiyonunu oluşturmaya hazır mısın?</h1>
+              
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;">
+                <div style="display: flex; gap: 14px; align-items: center;">
+                  <div style="width: 42px; height: 42px; background-color: rgba(200, 255, 46, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                    <i class="fas fa-robot"></i>
+                  </div>
+                  <div>
+                    <h4 style="font-size: 14px; font-weight: 600;">Sesli AI Koç</h4>
+                    <p style="font-size: 11px; color: var(--text-muted);">Seni dinleyen ve motive eden yapay zeka</p>
+                  </div>
+                </div>
+                
+                <div style="display: flex; gap: 14px; align-items: center;">
+                  <div style="width: 42px; height: 42px; background-color: rgba(0, 255, 149, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--success);">
+                    <i class="fas fa-apple-alt"></i>
+                  </div>
+                  <div>
+                    <h4 style="font-size: 14px; font-weight: 600;">Yemek Tanıma</h4>
+                    <p style="font-size: 11px; color: var(--text-muted);">Fotoğraftan kalori ve makro hesaplayan AI</p>
+                  </div>
+                </div>
+                
+                <div style="display: flex; gap: 14px; align-items: center;">
+                  <div style="width: 42px; height: 42px; background-color: rgba(255, 184, 0, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--warning);">
+                    <i class="fas fa-route"></i>
+                  </div>
+                  <div>
+                    <h4 style="font-size: 14px; font-weight: 600;">Hassas Takip</h4>
+                    <p style="font-size: 11px; color: var(--text-muted);">WHOOP seviyesinde toparlanma ve antrenman takibi</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="onboarding-buttons">
+              <div></div>
+              <button class="glow-btn" onclick="navigateToScreen('goals')">Başlayalım <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- 3. ONBOARDING QUESTIONS FRAME -->
+          <div id="screen-goals" class="app-screen-view screen-onboarding hidden">
+            <div>
+              <div class="onboarding-progress-bar">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+              </div>
+              <h2 style="font-size: 20px;">Hedeflerinizi seçin</h2>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Birden fazla hedef seçebilirsiniz.</p>
+            </div>
+            
+            <div class="onboarding-content">
+              <div class="select-grid">
+                <div class="select-card" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-fire"></i>
+                  <span style="font-size: 12px; font-weight: 600;">Yağ Yakma</span>
+                </div>
+                <div class="select-card" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-dumbbell"></i>
+                  <span style="font-size: 12px; font-weight: 600;">Kas Kazanma</span>
+                </div>
+                <div class="select-card" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-heart"></i>
+                  <span style="font-size: 12px; font-weight: 600;">Sağlıklı Yaşam</span>
+                </div>
+                <div class="select-card" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-bolt"></i>
+                  <span style="font-size: 12px; font-weight: 600;">Kondisyon</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="onboarding-buttons">
+              <button class="glow-btn btn-secondary" onclick="navigateToScreen('welcome')">Geri</button>
+              <button class="glow-btn" onclick="navigateToScreen('level')">Devam Et</button>
+            </div>
+          </div>
+
+          <!-- 4. FITNESS LEVEL SCREEN -->
+          <div id="screen-level" class="app-screen-view screen-onboarding hidden">
+            <div>
+              <div class="onboarding-progress-bar">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+              </div>
+              <h2 style="font-size: 20px;">Fitness seviyeniz nedir?</h2>
+            </div>
+            
+            <div class="onboarding-content">
+              <div class="select-list">
+                <div class="select-row-card" onclick="document.querySelectorAll('.select-row-card').forEach(el=>el.classList.remove('selected')); this.classList.add('selected'); playSound('beep');">
+                  <i class="fas fa-baby-carriage" style="color: var(--primary);"></i>
+                  <div>
+                    <h4 style="font-size: 13px;">Başlangıç Seviyesi</h4>
+                    <p style="font-size: 10px; color: var(--text-muted);">Egzersizleri yeni öğreniyorum</p>
+                  </div>
+                </div>
+                <div class="select-row-card selected" onclick="document.querySelectorAll('.select-row-card').forEach(el=>el.classList.remove('selected')); this.classList.add('selected'); playSound('beep');">
+                  <i class="fas fa-running" style="color: var(--primary);"></i>
+                  <div>
+                    <h4 style="font-size: 13px;">Orta Seviye</h4>
+                    <p style="font-size: 10px; color: var(--text-muted);">Düzenli spor yapıyorum</p>
+                  </div>
+                </div>
+                <div class="select-row-card" onclick="document.querySelectorAll('.select-row-card').forEach(el=>el.classList.remove('selected')); this.classList.add('selected'); playSound('beep');">
+                  <i class="fas fa-medal" style="color: var(--primary);"></i>
+                  <div>
+                    <h4 style="font-size: 13px;">İleri Seviye</h4>
+                    <p style="font-size: 10px; color: var(--text-muted);">Hedef odaklı programlar yapıyorum</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="onboarding-buttons">
+              <button class="glow-btn btn-secondary" onclick="navigateToScreen('goals')">Geri</button>
+              <button class="glow-btn" onclick="navigateToScreen('equipment')">Devam Et</button>
+            </div>
+          </div>
+
+          <!-- 5. EQUIPMENT SCREEN -->
+          <div id="screen-equipment" class="app-screen-view screen-onboarding hidden">
+            <div>
+              <div class="onboarding-progress-bar">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+              </div>
+              <h2 style="font-size: 20px;">Hangi ekipmanlara sahipsiniz?</h2>
+            </div>
+            
+            <div class="onboarding-content">
+              <div class="select-grid">
+                <div class="select-card" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-toolbox"></i>
+                  <span style="font-size: 12px;">Dumbbell</span>
+                </div>
+                <div class="select-card" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-bars"></i>
+                  <span style="font-size: 12px;">Barfiks Barı</span>
+                </div>
+                <div class="select-card" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-band-aid"></i>
+                  <span style="font-size: 12px;">Direnç Bandı</span>
+                </div>
+                <div class="select-card selected" onclick="this.classList.toggle('selected'); playSound('beep');">
+                  <i class="fas fa-circle"></i>
+                  <span style="font-size: 12px;">Ekipmansız (Vücut)</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="onboarding-buttons">
+              <button class="glow-btn btn-secondary" onclick="navigateToScreen('level')">Geri</button>
+              <button class="glow-btn" onclick="navigateToScreen('metrics')">Devam Et</button>
+            </div>
+          </div>
+
+          <!-- 6. METRICS SCREEN -->
+          <div id="screen-metrics" class="app-screen-view screen-onboarding hidden">
+            <div>
+              <div class="onboarding-progress-bar">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+              </div>
+              <h2 style="font-size: 20px;">Vücut ölçülerinizi girin</h2>
+            </div>
+            
+            <div class="onboarding-content">
+              <div class="input-group">
+                <label>CİNSİYET</label>
+                <div style="display: flex; gap: 8px;">
+                  <button class="glow-btn" style="flex: 1; font-size: 12px;" onclick="document.querySelectorAll('.gender-btn').forEach(b=>b.classList.add('btn-secondary')); this.classList.remove('btn-secondary'); state.onboardingData.gender='Erkek'; playSound('beep');">Erkek</button>
+                  <button class="glow-btn btn-secondary gender-btn" style="flex: 1; font-size: 12px;" onclick="document.querySelectorAll('.gender-btn').forEach(b=>b.classList.add('btn-secondary')); this.classList.remove('btn-secondary'); state.onboardingData.gender='Kadın'; playSound('beep');">Kadın</button>
+                </div>
+              </div>
+              
+              <div class="input-group">
+                <label>BOY (cm)</label>
+                <input type="number" class="apex-input" id="onboarding-height" value="180" oninput="state.onboardingData.height=this.value;">
+              </div>
+              
+              <div class="input-group">
+                <label>KİLO (kg)</label>
+                <input type="number" class="apex-input" id="onboarding-weight" value="82" oninput="state.onboardingData.weight=this.value;">
+              </div>
+            </div>
+            
+            <div class="onboarding-buttons">
+              <button class="glow-btn btn-secondary" onclick="navigateToScreen('equipment')">Geri</button>
+              <button class="glow-btn" onclick="navigateToScreen('age')">Devam Et</button>
+            </div>
+          </div>
+
+          <!-- 7. AGE SCREEN -->
+          <div id="screen-age" class="app-screen-view screen-onboarding hidden">
+            <div>
+              <div class="onboarding-progress-bar">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+              </div>
+              <h2 style="font-size: 20px;">Kaç yaşındasınız?</h2>
+            </div>
+            
+            <div class="onboarding-content">
+              <div class="input-group">
+                <label>YAŞINIZ</label>
+                <input type="number" class="apex-input" id="onboarding-age" value="26" oninput="state.onboardingData.age=this.value;">
+              </div>
+            </div>
+            
+            <div class="onboarding-buttons">
+              <button class="glow-btn btn-secondary" onclick="navigateToScreen('metrics')">Geri</button>
+              <button class="glow-btn" onclick="navigateToScreen('target')">Devam Et</button>
+            </div>
+          </div>
+
+          <!-- 8. TARGET WEIGHT SCREEN -->
+          <div id="screen-target" class="app-screen-view screen-onboarding hidden">
+            <div>
+              <div class="onboarding-progress-bar">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+              </div>
+              <h2 style="font-size: 20px;">Hedef kilonuz nedir?</h2>
+            </div>
+            
+            <div class="onboarding-content">
+              <div class="input-group">
+                <label>HEDEF KİLO (kg)</label>
+                <input type="number" class="apex-input" id="onboarding-target-weight" value="75" oninput="state.onboardingData.targetWeight=this.value;">
+              </div>
+              
+              <div class="input-group">
+                <label>AKTİVİTE DÜZEYİ</label>
+                <select class="apex-input" onchange="state.onboardingData.activityLevel=this.value;">
+                  <option value="sedentary">Masa Başı (Sedanter)</option>
+                  <option value="light">Az Aktif (Haftada 1-2 antrenman)</option>
+                  <option value="active" selected>Aktif (Haftada 3-5 antrenman)</option>
+                  <option value="athlete">Sporcu / Ağır antrenman</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="onboarding-buttons">
+              <button class="glow-btn btn-secondary" onclick="navigateToScreen('age')">Geri</button>
+              <button class="glow-btn" onclick="navigateToScreen('aigen')">Profili Oluştur</button>
+            </div>
+          </div>
+
+          <!-- 9. AI PROFILE LOADER / RESULT -->
+          <div id="screen-aigen" class="app-screen-view screen-onboarding hidden">
+            <div class="onboarding-content">
+              
+              <!-- Loading Card -->
+              <div id="ai-profile-loading-card" class="ai-loading-container">
+                <div class="ai-brain-anim">
+                  <div class="ai-brain-ring ring-1"></div>
+                  <div class="ai-brain-ring ring-2"></div>
+                  <div class="ai-brain-core"></div>
+                </div>
+                <h3 style="margin-bottom: 12px; font-size: 18px;">Yapay Zeka Hazırlanıyor</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 24px; max-width: 250px;">Biyometrik verileriniz işleniyor...</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%;">
+                  <div id="ai-gen-step-1" style="font-size: 11px; color: var(--text-muted);"><i class="fas fa-circle-notch fa-spin"></i> Veriler analiz ediliyor...</div>
+                  <div id="ai-gen-step-2" style="font-size: 11px; color: var(--text-muted);"><i class="fas fa-minus"></i> Günlük kalori ihtiyacı hesaplanıyor...</div>
+                  <div id="ai-gen-step-3" style="font-size: 11px; color: var(--text-muted);"><i class="fas fa-minus"></i> Makro dengesi kuruluyor...</div>
+                  <div id="ai-gen-step-4" style="font-size: 11px; color: var(--text-muted);"><i class="fas fa-minus"></i> Kişisel program yapılandırılıyor...</div>
+                </div>
+              </div>
+
+              <!-- Results Card -->
+              <div id="ai-profile-results-card" class="hidden" style="text-align: center;">
+                <div style="width: 72px; height: 72px; background-color: rgba(0, 255, 149, 0.1); color: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto; font-size: 32px; box-shadow: 0 0 20px rgba(0,255,149,0.2);">
+                  <i class="fas fa-check-double"></i>
+                </div>
+                <h3 style="font-size: 20px; margin-bottom: 4px;">Hesaplama Tamamlandı!</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Hedefleriniz oluşturuldu:</p>
+                
+                <div class="card" style="margin-bottom: 20px; border-color: rgba(200, 255, 46, 0.15);">
+                  <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">GÜNLÜK HEDEF</div>
+                  <div id="result-calories" style="font-size: 32px; font-weight: 900; color: var(--primary); text-shadow: 0 0 10px rgba(200,255,46,0.3);">2,380</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">Kilokalori</div>
+                  
+                  <div style="display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 14px; padding-top: 10px;">
+                    <div>
+                      <div style="font-size: 10px; color: var(--text-muted);">PROTEİN</div>
+                      <div id="result-protein" style="font-size: 14px; font-weight: bold; color: #00FF95;">148g</div>
+                    </div>
+                    <div>
+                      <div style="font-size: 10px; color: var(--text-muted);">KARB</div>
+                      <div id="result-carbs" style="font-size: 14px; font-weight: bold; color: var(--warning);">240g</div>
+                    </div>
+                    <div>
+                      <div style="font-size: 10px; color: var(--text-muted);">YAĞ</div>
+                      <div id="result-fat" style="font-size: 14px; font-weight: bold; color: var(--error);">68g</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <button class="glow-btn" style="width: 100%;" onclick="navigateToScreen('main'); switchTab('home');">Sisteme Giriş Yap</button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 10. MAIN APP SHELL CONTAINER -->
+          <div id="screen-main" class="app-screen-view hidden" style="flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+            
+            <!-- SHELL HEADER -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.03);">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 32px; height: 32px; background-color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold; font-size: 14px;">A</div>
+                <div>
+                  <div style="font-size: 10px; color: var(--text-muted);">HOŞ GELDİN</div>
+                  <div style="font-size: 13px; font-weight: bold;" id="home-user-name">Ahmet Yılmaz</div>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 10px;">
+                <div class="admin-badge" id="phone-user-tier-badge" style="font-size: 9px; padding: 2px 6px;">Pro</div>
+                <i class="far fa-bell" style="font-size: 18px; color: var(--text-muted); cursor: pointer;" onclick="alert('Yeni bildiriminiz bulunmuyor.');"></i>
+              </div>
+            </div>
+
+            <!-- SHELL SCREEN BODY CONTAINER -->
+            <div class="screen-content">
+
+              <!-- TAB 1: HOME DASHBOARD -->
+              <div id="tab-home" class="tab-view">
+                
+                <!-- Recovery Score Banner -->
+                <div class="recovery-large-card">
+                  <div>
+                    <h3 style="font-size: 16px; margin-bottom: 4px;">Toparlanma Skoru</h3>
+                    <p style="font-size: 11px; color: var(--text-muted); max-width: 140px; line-height: 1.3;">Bugün antrenman yapmaya son derece hazırsın!</p>
+                    <div class="glow-btn" style="padding: 6px 12px; font-size: 10px; margin-top: 10px; border-radius: 8px; width: fit-content;" onclick="navigateToScreen('ai_coach')">
+                      Koç Önerisi
+                    </div>
+                  </div>
+                  
+                  <div class="recovery-gauge-container">
+                    <canvas id="recovery-gauge-canvas" width="100" height="100"></canvas>
+                    <span id="home-recovery-val" class="recovery-score-val">%82</span>
+                  </div>
+                </div>
+
+                <!-- TODAY WORKOUT BANNER -->
+                <div class="card glass" style="border-color: rgba(200, 255, 46, 0.2); display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div style="font-size: 9px; color: var(--primary); font-weight: bold; letter-spacing: 1px; margin-bottom: 4px; text-transform: uppercase;">Bugünkü Antrenman</div>
+                    <h4 style="font-size: 14px;">Barbell Bench Press Seansı</h4>
+                    <p style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Omuz & Göğüs • 4 Set • 25 Dk</p>
+                  </div>
+                  <button class="glow-btn" style="padding: 8px 12px; font-size: 11px;" onclick="viewExerciseDetail('ex_1')">Başla</button>
+                </div>
+
+                <!-- METRICS GRID -->
+                <div class="dashboard-metrics-grid">
+                  <!-- Steps -->
+                  <div class="metric-mini-card">
+                    <div class="metric-header">
+                      <span>Adım</span>
+                      <i class="fas fa-shoe-prints" style="color: var(--primary);"></i>
+                    </div>
+                    <div class="metric-value" id="home-steps-val">8,240</div>
+                    <div class="metric-footer">
+                      <span id="home-steps-pct">82%</span> / 10K hedef
+                      <div class="progress-bar-thin"><div class="progress-bar-fill" id="home-steps-fill" style="background-color: var(--primary); width: 82%;"></div></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Calories -->
+                  <div class="metric-mini-card">
+                    <div class="metric-header">
+                      <span>Kalori</span>
+                      <i class="fas fa-fire-alt" style="color: var(--error);"></i>
+                    </div>
+                    <div class="metric-value" id="home-calories-val">1,540</div>
+                    <div class="metric-footer">
+                      <span id="home-calories-pct">63%</span> / <span id="home-calories-target-span">2450</span> kcal
+                      <div class="progress-bar-thin"><div class="progress-bar-fill" id="home-calories-fill" style="background-color: var(--error); width: 63%;"></div></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Water -->
+                  <div class="metric-mini-card">
+                    <div class="metric-header">
+                      <span>Su Tüketimi</span>
+                      <i class="fas fa-tint" style="color: #00E1FF;"></i>
+                    </div>
+                    <div class="metric-value" id="home-water-val">1.25 L</div>
+                    <div class="metric-footer">
+                      <span id="home-water-pct">41%</span> / 3.0L hedef
+                      <div style="display: flex; gap: 4px; margin-top: 6px;">
+                        <button class="glow-btn btn-secondary" style="padding: 2px 6px; font-size: 9px;" onclick="addWaterIntake(0.25)">+250ml</button>
+                        <button class="glow-btn btn-secondary" style="padding: 2px 6px; font-size: 9px;" onclick="addWaterIntake(0.5)">+500ml</button>
+                      </div>
+                      <div class="progress-bar-thin"><div class="progress-bar-fill" id="home-water-fill" style="background-color: #00E1FF; width: 41%;"></div></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Sleep -->
+                  <div class="metric-mini-card">
+                    <div class="metric-header">
+                      <span>Uyku Takibi</span>
+                      <i class="fas fa-moon" style="color: #A27BFF;"></i>
+                    </div>
+                    <div class="metric-value" id="home-sleep-val">7.5 Saat</div>
+                    <div class="metric-footer">
+                      <span id="home-sleep-pct">78 Puan</span>
+                      <div class="progress-bar-thin"><div class="progress-bar-fill" id="home-sleep-fill" style="background-color: #A27BFF; width: 78%;"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- AI suggestion quick card -->
+                <div class="card" style="background: linear-gradient(135deg, rgba(200, 255, 46, 0.05) 0%, rgba(17, 17, 17, 0.9) 100%); margin-top: 14px; cursor: pointer; border-color: rgba(200, 255, 46, 0.15);" onclick="navigateToScreen('ai_coach')">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                    <i class="fas fa-brain" style="color: var(--primary);"></i>
+                    <span style="font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">AI KOÇ ÖNERİSİ</span>
+                  </div>
+                  <p style="font-size: 12px; color: #ddd; line-height: 1.4;">"Su tüketiminiz bugün hedefin gerisinde kalmış. Hemen 500ml su ekleyerek hidrasyonunuzu toparlayın."</p>
+                </div>
+
+                <!-- Weekly performance chart -->
+                <div class="card" style="margin-top: 14px;">
+                  <h4 style="font-size: 14px; margin-bottom: 12px;">Haftalık Kalori Grafiği</h4>
+                  <div style="height: 160px; position: relative;">
+                    <canvas id="home-weekly-chart-canvas"></canvas>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- TAB 2: WORKOUT LIST -->
+              <div id="tab-workout" class="tab-view hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <h3 style="font-size: 18px;">Egzersiz Kütüphanesi</h3>
+                  <i class="fas fa-search" style="color: var(--text-muted);"></i>
+                </div>
+                
+                <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; scrollbar-width: none;">
+                  <span class="suggestion-chip" style="background-color: var(--primary); color: #000; font-weight: bold;">Hepsi</span>
+                  <span class="suggestion-chip">Fitness</span>
+                  <span class="suggestion-chip">HIIT</span>
+                  <span class="suggestion-chip">Calisthenics</span>
+                  <span class="suggestion-chip">Yoga</span>
+                </div>
+                
+                <div id="workout-list-container">
+                  <!-- Generated dynamically via JS -->
+                </div>
+              </div>
+
+              <!-- TAB 3: NUTRITION MANAGER -->
+              <div id="tab-nutrition" class="tab-view hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <h3 style="font-size: 18px;">Günlük Beslenme</h3>
+                  <button class="glow-btn" style="padding: 6px 12px; font-size: 10px;" onclick="navigateToScreen('nutrition_scanner')"><i class="fas fa-camera"></i> AI Tara</button>
+                </div>
+                
+                <!-- Macro ring display -->
+                <div class="card" style="text-align: center;">
+                  <div style="display: flex; justify-content: space-around; align-items: center;">
+                    <div style="text-align: center;">
+                      <div id="nut-calories-current" style="font-size: 28px; font-weight: 800;">1540</div>
+                      <div style="font-size: 10px; color: var(--text-muted);">ALINAN</div>
+                    </div>
+                    <div style="width: 2px; height: 40px; background-color: rgba(255,255,255,0.05);"></div>
+                    <div style="text-align: center;">
+                      <div id="nut-calories-remaining" style="font-size: 28px; font-weight: 800; color: var(--primary);">910</div>
+                      <div style="font-size: 10px; color: var(--text-muted);">KALAN</div>
+                    </div>
+                  </div>
+                  
+                  <div style="border-top: 1px solid rgba(255,255,255,0.05); margin-top: 16px; padding-top: 14px;">
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">Hedef Kalori: <span id="nut-calories-target">2450</span> kcal</div>
+                  </div>
+                </div>
+                
+                <!-- Macro bars -->
+                <div class="card">
+                  <h4 style="font-size: 13px; margin-bottom: 12px;">Makro Besin Hedefleri</h4>
+                  
+                  <div style="margin-bottom: 8px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                      <span>Protein</span>
+                      <span id="nut-prot-val">95g / 160g</span>
+                    </div>
+                    <div class="progress-bar-thin"><div class="progress-bar-fill" id="nut-prot-fill" style="background-color: var(--success); width: 59%;"></div></div>
+                  </div>
+                  
+                  <div style="margin-bottom: 8px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                      <span>Karbonhidrat</span>
+                      <span id="nut-carb-val">165g / 250g</span>
+                    </div>
+                    <div class="progress-bar-thin"><div class="progress-bar-fill" id="nut-carb-fill" style="background-color: var(--warning); width: 66%;"></div></div>
+                  </div>
+                  
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                      <span>Yağ</span>
+                      <span id="nut-fat-val">48g / 70g</span>
+                    </div>
+                    <div class="progress-bar-thin"><div class="progress-bar-fill" id="nut-fat-fill" style="background-color: var(--error); width: 68%;"></div></div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- TAB 4: PROGRESS CHARTS -->
+              <div id="tab-progress" class="tab-view hidden">
+                <h3 style="font-size: 18px; margin-bottom: 16px;">Vücut Analizi</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
+                  <div class="card" style="text-align: center; margin-bottom: 0; padding: 12px 6px;">
+                    <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 4px;">VÜCUT KİTLE (BMI)</div>
+                    <div style="font-size: 18px; font-weight: bold; color: var(--primary);" id="prog-bmi">25.3</div>
+                  </div>
+                  <div class="card" style="text-align: center; margin-bottom: 0; padding: 12px 6px;">
+                    <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 4px;">YAĞ ORANI</div>
+                    <div style="font-size: 18px; font-weight: bold; color: var(--error);" id="prog-fat">%18</div>
+                  </div>
+                  <div class="card" style="text-align: center; margin-bottom: 0; padding: 12px 6px;">
+                    <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 4px;">KAS ORANI</div>
+                    <div style="font-size: 18px; font-weight: bold; color: var(--success);" id="prog-muscle">%41</div>
+                  </div>
+                </div>
+                
+                <!-- Weight progress chart -->
+                <div class="card">
+                  <h4 style="font-size: 13px; margin-bottom: 12px;">Ağırlık Takibi (5 Hafta)</h4>
+                  <div style="height: 160px; position: relative;">
+                    <canvas id="progress-history-canvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 5: COMMUNITY FEED -->
+              <div id="tab-community" class="tab-view hidden">
+                <h3 style="font-size: 18px; margin-bottom: 14px;">Topluluk Akışı</h3>
+                
+                <!-- Create post box -->
+                <div class="card" style="padding: 12px;">
+                  <textarea class="apex-input" id="community-post-text" placeholder="Bugünkü antrenmanın nasıl geçti?" style="height: 60px; font-size: 12px; resize: none; margin-bottom: 8px;"></textarea>
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 10px; color: var(--text-muted);"><i class="fas fa-lock-open"></i> Herkese Açık</span>
+                    <button class="glow-btn" style="padding: 6px 12px; font-size: 11px;" onclick="createNewPost()">Paylaş</button>
+                  </div>
+                </div>
+                
+                <!-- Toggle feeds -->
+                <div style="display: flex; background-color: rgba(255,255,255,0.03); border-radius: 10px; padding: 4px; margin-bottom: 12px;">
+                  <button class="glow-btn" style="flex: 1; font-size: 11px; padding: 6px; box-shadow: none;" id="feed-toggle-btn" onclick="document.getElementById('community-feed-container').classList.remove('hidden'); document.getElementById('community-leaderboard-container').classList.add('hidden'); playSound('beep');">Gönderiler</button>
+                  <button class="glow-btn btn-secondary" style="flex: 1; font-size: 11px; padding: 6px; box-shadow: none;" id="lb-toggle-btn" onclick="document.getElementById('community-feed-container').classList.add('hidden'); document.getElementById('community-leaderboard-container').classList.remove('hidden'); playSound('beep');">Liderlik Tablosu</button>
+                </div>
+                
+                <!-- Feed posts container -->
+                <div id="community-feed-container">
+                  <!-- Dynamic posts -->
+                </div>
+                
+                <!-- Leaderboard container -->
+                <div id="community-leaderboard-container" class="hidden">
+                  <h4 style="font-size: 13px; margin-bottom: 10px;">Haftalık Apex Ligi</h4>
+                  <div id="community-leaderboard">
+                    <!-- Dynamic -->
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- SHELL NAVIGATION BAR (BOTTOM) -->
+            <div class="phone-nav-bar" id="phone-nav-bar">
+              <div class="nav-item active" data-tab="home" onclick="switchTab('home')">
+                <i class="fas fa-home"></i>
+                <span>Ev</span>
+              </div>
+              <div class="nav-item" data-tab="workout" onclick="switchTab('workout')">
+                <i class="fas fa-dumbbell"></i>
+                <span>Antrenman</span>
+              </div>
+              <div class="nav-item" data-tab="nutrition" onclick="switchTab('nutrition')">
+                <i class="fas fa-apple-alt"></i>
+                <span>Beslenme</span>
+              </div>
+              <div class="nav-item" data-tab="progress" onclick="switchTab('progress')">
+                <i class="fas fa-chart-line"></i>
+                <span>İlerleme</span>
+              </div>
+              <div class="nav-item" data-tab="community" onclick="switchTab('community')">
+                <i class="fas fa-users"></i>
+                <span>Topluluk</span>
+              </div>
+            </div>
+
+            <!-- Quick FAB access to Chat AI Coach -->
+            <div style="position: absolute; bottom: 80px; right: 20px; z-index: 1000;">
+              <button class="glow-btn" style="width: 50px; height: 50px; border-radius: 50%; padding: 0; box-shadow: 0 4px 20px rgba(200, 255, 46, 0.4);" onclick="navigateToScreen('ai_coach')">
+                <i class="fas fa-robot" style="font-size: 20px;"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- 11. EXERCISE DETAIL SCREEN -->
+          <div id="screen-workout_detail" class="app-screen-view hidden" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                <i class="fas fa-chevron-left" style="cursor: pointer; color: var(--text-muted);" onclick="navigateToScreen('main'); switchTab('workout');"></i>
+                <span style="font-size: 13px; font-weight: bold; color: var(--text-muted);">Egzersiz Detayı</span>
+              </div>
+              
+              <h2 id="detail-ex-name" style="font-size: 22px; margin-bottom: 4px;">Barbell Bench Press</h2>
+              <div id="detail-ex-category" style="font-size: 11px; color: var(--primary); font-weight: bold; margin-bottom: 20px;">Fitness - Göğüs</div>
+              
+              <div style="width: 100%; height: 160px; background-color: #222; border-radius: 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; position: relative;">
+                <i class="fas fa-play-circle" style="font-size: 48px; color: var(--primary); cursor: pointer;"></i>
+              </div>
+              
+              <div class="card" style="margin-bottom: 12px; padding: 12px;">
+                <h4 style="font-size: 12px; margin-bottom: 6px;">Nasıl Yapılır?</h4>
+                <ol id="detail-ex-instructions" style="font-size: 11px; padding-left: 16px; color: #ddd; line-height: 1.4;">
+                  <!-- Dynamic -->
+                </ol>
+              </div>
+            </div>
+            
+            <button class="glow-btn" style="width: 100%; margin-top: 20px;" onclick="startWorkoutSession()">Antrenmanı Başlat</button>
+          </div>
+
+          <!-- 12. LIVE WORKOUT PLAYER SCREEN -->
+          <div id="screen-workout_player" class="app-screen-view screen-onboarding hidden">
+            <div style="padding: 10px 0; display: flex; justify-content: space-between; align-items: center;">
+              <span id="player-hr-val" style="font-size: 11px; font-weight: bold; color: var(--error);"><i class="fas fa-heartbeat"></i> 118 BPM</span>
+              <h4 id="player-ex-name" style="font-size: 13px;">Bench Press</h4>
+              <button class="glow-btn btn-secondary" style="padding: 4px 10px; font-size: 9px;" onclick="clearInterval(state.workoutPlayer.intervalId); navigateToScreen('main'); switchTab('home');">Kapat</button>
+            </div>
+            
+            <div class="workout-player-container">
+              <div class="workout-circle-timer">
+                <svg width="180" height="180" viewBox="0 0 100 100" style="position: absolute; transform: rotate(-90deg);">
+                  <circle cx="50" cy="50" r="45" fill="none" stroke="#222" stroke-width="4"></circle>
+                  <circle cx="50" cy="50" r="45" fill="none" stroke="var(--primary)" stroke-width="5" stroke-dasharray="283" stroke-dashoffset="60" style="filter: drop-shadow(0 0 4px var(--primary));"></circle>
+                </svg>
+                <div class="timer-circle-val">
+                  <span id="player-timer-text" class="timer-time-text">00:00</span>
+                  <span id="player-set-number" class="timer-sub-text">Set 1 / 4</span>
+                </div>
+              </div>
+            </div>
+            
+            <button class="glow-btn" style="width: 100%; margin-top: 20px; background-color: var(--success); box-shadow: 0 4px 15px rgba(0, 255, 149, 0.3);" onclick="completeActiveSet()">Seti Tamamla</button>
+          </div>
+
+          <!-- 13. AI COACH MESSENGER VOICE / TEXT -->
+          <div id="screen-ai_coach" class="app-screen-view hidden" style="padding: 20px 20px 10px 20px; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 10px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-chevron-left" style="cursor: pointer; color: var(--text-muted);" onclick="navigateToScreen('main');"></i>
+                <span style="font-size: 14px; font-weight: bold;">Apex AI Koç</span>
+              </div>
+              <button class="chat-action-btn" id="chat-voice-toggle" onclick="toggleVoiceMode()"><i class="fas fa-microphone"></i></button>
+            </div>
+            
+            <div class="chat-container">
+              <div class="chat-messages" id="chat-messages-container">
+                <!-- Chat bubbles -->
+              </div>
+              
+              <div class="chat-input-bar">
+                <input type="text" class="chat-input-field" id="chat-input-text" placeholder="Sorunuzu buraya yazın..." onkeydown="if(event.key==='Enter') sendChatMessage();">
+                <button class="chat-action-btn chat-send-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 14. NUTRITION SCANNER -->
+          <div id="screen-nutrition_scanner" class="app-screen-view hidden" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                <i class="fas fa-chevron-left" style="cursor: pointer; color: var(--text-muted);" onclick="navigateToScreen('main'); switchTab('nutrition');"></i>
+                <span style="font-size: 13px; font-weight: bold; color: var(--text-muted);">AI Yemek Kamerası</span>
+              </div>
+              
+              <div class="camera-view-mock">
+                <div class="camera-grid-lines"></div>
+                <div class="camera-target-box">
+                  <div class="camera-scanner-laser"></div>
+                  <i class="fas fa-hamburger" style="font-size: 42px; opacity: 0.15;"></i>
+                </div>
+                
+                <div id="camera-scan-loading" class="hidden" style="position: absolute; top:0; left:0; width:100%; height:100%; background-color: rgba(5,5,5,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100;">
+                  <i class="fas fa-brain fa-spin" style="font-size: 32px; color: var(--primary); margin-bottom: 12px;"></i>
+                  <span style="font-size: 11px; font-weight: bold;">Yapay Zeka Analiz Ediyor...</span>
+                </div>
+              </div>
+              
+              <div class="card hidden" id="food-scan-result-card" style="border-color: var(--success);">
+                <h4 id="detected-food-name" style="font-size: 14px; margin-bottom: 4px;">Tavuk Salatası</h4>
+                <div id="detected-food-cal" style="font-size: 20px; font-weight: 800; color: var(--primary);">420 kcal</div>
+                <div id="detected-food-macros" style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">P: 38g | K: 12g | Y: 24g</div>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+              <button class="glow-btn btn-secondary" style="flex: 1;" onclick="navigateToScreen('main'); switchTab('nutrition');">İptal</button>
+              <button class="glow-btn" style="flex: 1.5; background-color: var(--primary); color: #000;" id="camera-action-main-btn" onclick="if(!state.detectedFoods) captureFoodPhoto(); else approveFoodScan();">Fotoğraf Çek</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="android-home-pill"></div>
+      </div>
+      
+    </div>
+    
+    <!-- RIGHT SIDE: ADMINISTRATIVE CONTROL PANEL -->
+    <div class="admin-container">
+      <div class="admin-header">
+        <span class="admin-logo">APEXFIT ADMIN</span>
+        <a href="index.html" style="color: var(--primary); text-decoration: none; font-size: 12px; font-weight: bold;"><i class="fas fa-home"></i> Web Sitesine Dön</a>
+      </div>
+      
+      <!-- Stats Dashboard -->
+      <div class="admin-card">
+        <h3 style="font-size: 15px; margin-bottom: 12px; color: #fff;"><i class="fas fa-chart-pie" style="color: var(--primary);"></i> Sistem İstatistikleri</h3>
+        <div class="admin-grid">
+          <div class="stat-box">
+            <div style="font-size: 11px; color: var(--text-muted);">TOPLAM KULLANICI</div>
+            <div id="adm-users" style="font-size: 22px; font-weight: bold; margin-top: 4px;">14,205</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size: 11px; color: var(--text-muted);">PRO ABONELER</div>
+            <div id="adm-premium" style="font-size: 22px; font-weight: bold; margin-top: 4px;">3,824</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size: 11px; color: var(--text-muted);">GÜNLÜK AKTİF</div>
+            <div id="adm-active" style="font-size: 22px; font-weight: bold; margin-top: 4px;">8,940</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size: 11px; color: var(--text-muted);">AYLIK GELİR</div>
+            <div id="adm-revenue" style="font-size: 22px; font-weight: bold; margin-top: 4px;">$38,240</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Push notifications -->
+      <div class="admin-card">
+        <h3 style="font-size: 15px; margin-bottom: 12px; color: #fff;"><i class="fas fa-paper-plane" style="color: var(--primary);"></i> Anlık Bildirim Gönder</h3>
+        <div class="input-group">
+          <label>BİLDİRİM BAŞLIĞI</label>
+          <input type="text" class="apex-input" id="push-title-input" placeholder="Akşam Antrenmanını Unutma!">
+        </div>
+        <div class="input-group">
+          <label>BİLDİRİM MESAJI</label>
+          <textarea class="apex-input" id="push-msg-input" placeholder="Bugünkü 10.000 adım hedefine ulaşmak için sadece 1.500 adım kaldı! 💪" style="height: 60px; resize: none;"></textarea>
+        </div>
+        <button class="glow-btn" style="width: 100%;" onclick="triggerPushNotification()"><i class="fas fa-bell"></i> Push Bildirimi Yayınla</button>
+      </div>
+
+      <!-- User state management -->
+      <div class="admin-card">
+        <h3 style="font-size: 15px; margin-bottom: 12px; color: #fff;"><i class="fas fa-user-cog" style="color: var(--primary);"></i> Kullanıcı Yönetimi</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="input-group" style="margin-bottom: 0;">
+            <label>ÜYELİK TÜRÜ</label>
+            <div style="display: flex; gap: 8px;">
+              <button class="admin-btn" style="flex: 1;" onclick="adminSetPremium('Free')">Free</button>
+              <button class="admin-btn" style="flex: 1; border-color: var(--primary);" onclick="adminSetPremium('Pro')">Pro Upgrade</button>
+            </div>
+          </div>
+          <div class="input-group" style="margin-bottom: 0;">
+            <label>XP EKLE / SEVİYE ATLATTIR</label>
+            <div style="display: flex; gap: 8px;">
+              <button class="admin-btn" style="flex: 1;" onclick="adminAddXP(300)">+300 XP</button>
+              <button class="admin-btn" style="flex: 1;" onclick="adminAddXP(1000)">+1000 XP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  <script src="exercises.js"></script>
+  <script src="app.js"></script>
+  
+</body>
+</html>
